@@ -1,0 +1,5 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Form Pesanan</h2>
+<form method="post">{% csrf_token %}<!-- Form pesanan --><button type="submit">Simpan</button></form>
+{% endblock %}

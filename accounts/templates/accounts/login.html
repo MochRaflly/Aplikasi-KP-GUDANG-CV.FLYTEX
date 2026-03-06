@@ -1,0 +1,105 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl w-full">
+        <div class="glass rounded-3xl shadow-modern overflow-hidden animate-fade-in">
+            <div class="flex flex-col md:flex-row">
+                <!-- Left: Login Form -->
+                <div class="md:w-1/2 w-full p-10 flex flex-col justify-center">
+                    <!-- Logo & Title -->
+                    <div class="mb-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-gradient-to-r from-teal-600 to-cyan-600 p-3 rounded-xl shadow-lg">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-2xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">CV FLYTEX</h1>
+                                <p class="text-xs text-gray-500">Management System</p>
+                            </div>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Selamat Datang Kembali!</h2>
+                        <p class="text-gray-600">Masuk ke akun Anda untuk melanjutkan</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+
+                        <div class="space-y-4">
+                            <!-- Username -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Username</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                        </svg>
+                                    </div>
+                                    <input type="text" name="username" autofocus required class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 transition bg-white" placeholder="Masukkan username">
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                        </svg>
+                                    </div>
+                                    <input type="password" name="password" required class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-teal-500 transition bg-white" placeholder="Masukkan password">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="remember" class="w-4 h-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500">
+                                <span class="ml-2 text-sm text-gray-600">Ingat saya</span>
+                            </label>
+                            <a href="#" class="text-sm font-medium text-teal-600 hover:text-teal-700">Lupa password?</a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover-lift">
+                            <div class="flex items-center justify-center gap-2">
+                                <span>Masuk</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </div>
+                        </button>
+
+                        <!-- Register Link -->
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600">
+                                Belum punya akun?
+                                <a href="/accounts/register/" class="font-bold text-teal-600 hover:text-teal-700">Daftar sekarang</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right: Illustration -->
+                <div class="hidden md:flex md:w-1/2 bg-gradient-to-br from-teal-500 to-cyan-600 items-center justify-center p-12 relative overflow-hidden">
+                    <!-- Decorative circles -->
+                    <div class="absolute top-10 right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+                    <div class="absolute bottom-10 left-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+
+                    <div class="relative z-10 text-center text-white">
+                        <svg class="w-64 h-64 mx-auto mb-6 animate-pulse-slow" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <h3 class="text-3xl font-bold mb-4">Sistem Manajemen Modern</h3>
+                        <p class="text-teal-100 text-lg">Kelola bisnis Anda dengan lebih efisien dan profesional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

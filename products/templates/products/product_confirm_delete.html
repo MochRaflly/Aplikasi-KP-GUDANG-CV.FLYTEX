@@ -1,0 +1,157 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="flex gap-6 animate-fade-in">
+	<!-- Modern Sidebar -->
+	<aside class="w-72 glass rounded-2xl shadow-modern p-6 animate-slide-in self-start sticky top-6">
+		<div class="mb-8">
+			<div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-xl shadow-lg mb-3">
+				<h3 class="text-white font-bold text-lg">Admin Panel</h3>
+				<p class="text-indigo-100 text-xs mt-1">Management Dashboard</p>
+			</div>
+		</div>
+
+		<nav class="space-y-2">
+			<a href="/" class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-gray-900">Dashboard</span>
+			</a>
+
+			<a href="/products/manage/" class="group flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg font-medium transition-all">
+				<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+				</svg>
+				<span>Manajemen Produk</span>
+			</a>
+
+			<a href="/inventory/incoming/" class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M7 11l5-5m0 0l5 5m-5-5v12"/>
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-green-600">Barang Masuk</span>
+			</a>
+
+			<a href="/inventory/outgoing/" class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M17 13l-5 5m0 0l-5-5m5 5V6"/>
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-orange-600">Barang Keluar</span>
+			</a>
+
+			<a href="/orders/admin/" class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-blue-600">Pesanan</span>
+			</a>
+
+			<div class="my-4 border-t border-gray-200"></div>
+
+			<a href="/accounts/profile/" class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-gray-900">Profil</span>
+			</a>
+
+			<form action="/accounts/logout/" method="post">
+				{% csrf_token %}
+				<button type="submit" class="w-full group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-50 transition-all text-left">
+					<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+					</svg>
+					<span class="text-red-600 font-medium">Logout</span>
+				</button>
+			</form>
+		</nav>
+	</aside>
+
+	<!-- Main Content -->
+	<section class="flex-1 flex items-center justify-center py-12">
+		<div class="glass rounded-2xl shadow-modern p-8 max-w-2xl w-full">
+			<!-- Warning Icon -->
+			<div class="flex justify-center mb-6">
+				<div class="bg-gradient-to-br from-red-100 to-red-200 w-20 h-20 rounded-full flex items-center justify-center animate-pulse">
+					<svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+					</svg>
+				</div>
+			</div>
+
+			<!-- Title -->
+			<h2 class="text-3xl font-bold text-center mb-3 bg-gradient-to-r from-red-600 to-red-800 bg-clip-text text-transparent">
+				Konfirmasi Hapus Produk
+			</h2>
+			<p class="text-center text-gray-600 mb-6">Tindakan ini tidak dapat dibatalkan</p>
+
+			<!-- Product Info -->
+			{% if object %}
+			<div class="bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-200 rounded-xl p-6 mb-6">
+				<div class="flex items-start gap-4">
+					<div class="bg-red-500 rounded-full p-3 flex-shrink-0">
+						<svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+						</svg>
+					</div>
+					<div class="flex-1">
+						<h3 class="text-lg font-bold text-gray-900 mb-1">{{ object.name }}</h3>
+						<p class="text-sm text-gray-700 mb-2">{{ object.description|default:"Tidak ada deskripsi"|truncatewords:20 }}</p>
+						<div class="flex items-center gap-4 text-sm">
+							<span class="text-gray-600">
+								<span class="font-semibold">Harga:</span> Rp {{ object.price|floatformat:0 }}
+							</span>
+							<span class="text-gray-600">
+								<span class="font-semibold">Stok:</span> {{ object.stock }} unit
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			{% endif %}
+
+			<!-- Warning Message -->
+			<div class="bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-300 rounded-xl p-4 mb-6">
+				<div class="flex items-start gap-3">
+					<svg class="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+					</svg>
+					<div>
+						<p class="text-sm font-bold text-yellow-900 mb-1">Peringatan Penting!</p>
+						<p class="text-xs text-yellow-800">Dengan menghapus produk ini, semua data terkait produk akan hilang permanen dari sistem. Pastikan Anda yakin sebelum melanjutkan.</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Confirmation Question -->
+			<p class="text-center text-lg font-semibold text-gray-800 mb-6">
+				Apakah Anda yakin ingin menghapus produk ini?
+			</p>
+
+			<!-- Action Buttons -->
+			<form method="post" class="space-y-3">
+				{% csrf_token %}
+				<div class="flex gap-3">
+					<a href="/products/manage/" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-4 px-6 rounded-xl transition-all hover-lift text-center flex items-center justify-center gap-2">
+						<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+						</svg>
+						<span>Batal</span>
+					</a>
+					<button type="submit" class="flex-1 bg-gradient-to-r from-red-500 to-red-700 hover:from-red-600 hover:to-red-800 text-white font-bold py-4 px-6 rounded-xl transition-all hover-lift shadow-lg flex items-center justify-center gap-2">
+						<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+						</svg>
+						<span>Ya, Hapus Produk</span>
+					</button>
+				</div>
+			</form>
+
+			<!-- Info Text -->
+			<p class="text-center text-xs text-gray-500 mt-4">
+				Setelah dihapus, Anda akan diarahkan kembali ke halaman Manajemen Produk
+			</p>
+		</div>
+	</section>
+</div>
+{% endblock %}

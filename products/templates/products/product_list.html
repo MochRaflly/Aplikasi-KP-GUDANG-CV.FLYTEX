@@ -1,0 +1,273 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="flex gap-6 animate-fade-in">
+	<!-- Modern Sidebar -->
+	<aside class="w-72 glass rounded-2xl shadow-modern p-6 animate-slide-in self-start sticky top-6">
+		<div class="mb-8">
+			<div class="bg-gradient-to-br from-teal-500 to-cyan-600 p-4 rounded-xl shadow-lg mb-3">
+				<h3 class="text-white font-bold text-lg">Customer Panel</h3>
+				<p class="text-teal-100 text-xs mt-1">Shopping Dashboard</p>
+			</div>
+		</div>
+
+		<nav class="space-y-2">
+			<a href="/"
+				class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2"
+					viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round"
+						d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-gray-900">Dashboard</span>
+			</a>
+
+			<a href="/products/"
+				class="group flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-lg font-medium transition-all">
+				<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round"
+						d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+				</svg>
+				<span>Katalog Produk</span>
+			</a>
+
+			<a href="/orders/cart/"
+				class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-teal-500" fill="none" stroke="currentColor" stroke-width="2"
+					viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round"
+						d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-teal-500">Keranjang</span>
+			</a>
+
+			<a href="/orders/"
+				class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2"
+					viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round"
+						d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-blue-600">Riwayat Pesanan</span>
+			</a>
+
+			<div class="my-4 border-t border-gray-200"></div>
+
+			<a href="/accounts/profile/"
+				class="group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/60 transition-all hover-lift">
+				<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" stroke-width="2"
+					viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round"
+						d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+				</svg>
+				<span class="text-gray-700 font-medium group-hover:text-gray-900">Profil</span>
+			</a>
+
+			<form action="/accounts/logout/" method="post">
+				{% csrf_token %}
+				<button type="submit"
+					class="w-full group flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-50 transition-all text-left">
+					<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" stroke-width="2"
+						viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round"
+							d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+					</svg>
+					<span class="text-red-600 font-medium">Logout</span>
+				</button>
+			</form>
+		</nav>
+	</aside>
+
+	<!-- Main Content -->
+	<section class="flex-1 space-y-6">
+		<!-- Header -->
+		<div class="glass rounded-2xl p-6 shadow-modern">
+			<h1
+				class="text-3xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent mb-2">
+				Katalog Produk
+			</h1>
+			<p class="text-gray-600">Temukan produk berkualitas untuk kebutuhan Anda</p>
+		</div>
+
+		<!-- Search and Filter Bar -->
+		<div class="glass rounded-2xl shadow-modern p-6">
+			<div class="flex flex-col md:flex-row gap-4">
+				<div class="flex-1">
+					<div class="relative">
+						<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+							<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2"
+								viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round"
+									d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+							</svg>
+						</div>
+						<input type="text" id="searchInput" placeholder="Cari produk..."
+							class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all">
+					</div>
+				</div>
+				<select id="categoryFilter"
+					class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all font-medium text-gray-700">
+					<option>Semua Kategori</option>
+					<option>Kategori 1</option>
+					<option>Kategori 2</option>
+				</select>
+				<select id="sortFilter"
+					class="px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all font-medium text-gray-700">
+					<option>Urutkan</option>
+					<option>Harga Terendah</option>
+					<option>Harga Tertinggi</option>
+					<option>Terbaru</option>
+				</select>
+			</div>
+		</div>
+
+		<!-- Products Grid -->
+		{% if products %}
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+			{% for product in products %}
+			<div
+				class="group glass rounded-2xl shadow-modern hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col hover-lift">
+				<!-- Product Image -->
+				<div class="relative overflow-hidden h-56 bg-gradient-to-br from-gray-50 to-gray-100">
+					{% if product.photo %}
+					<img src="{{ product.photo.url }}" alt="{{ product.name }}"
+						class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+					{% else %}
+					<div class="w-full h-full flex flex-col items-center justify-center text-gray-400">
+						<svg class="w-16 h-16 mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+								d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+						</svg>
+						<span class="text-sm font-medium">Tidak ada foto</span>
+					</div>
+					{% endif %}
+
+					<!-- Stock Badge -->
+					<div class="absolute top-3 right-3">
+						{% if product.stock > 10 %}
+						<span
+							class="px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full shadow-lg backdrop-blur-sm">
+							Tersedia
+						</span>
+						{% elif product.stock > 0 %}
+						<span
+							class="px-3 py-1 bg-yellow-500 text-white text-xs font-bold rounded-full shadow-lg backdrop-blur-sm">
+							Stok Terbatas
+						</span>
+						{% else %}
+						<span
+							class="px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full shadow-lg backdrop-blur-sm">
+							Habis
+						</span>
+						{% endif %}
+					</div>
+				</div>
+
+				<!-- Product Info -->
+				<div class="p-5 flex-1 flex flex-col">
+					<h3
+						class="text-lg font-bold text-gray-800 mb-2 line-clamp-2 group-hover:text-teal-600 transition-colors">
+						{{ product.name }}
+					</h3>
+					<p class="text-gray-600 text-sm mb-4 line-clamp-2 flex-1">
+						{{ product.description|default:"Deskripsi tidak tersedia" }}
+					</p>
+
+					<div class="space-y-3">
+						<!-- Price -->
+						<div class="flex items-baseline gap-2">
+							<p
+								class="text-2xl font-bold bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">
+								Rp {{ product.price|floatformat:0 }}
+							</p>
+						</div>
+
+						<!-- Stock Info -->
+						<div class="flex items-center gap-2 text-sm">
+							<svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2"
+								viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round"
+									d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+							</svg>
+							<span class="text-gray-600 font-medium">Stok: {{ product.stock|default:0 }} unit</span>
+						</div>
+
+						<!-- Action Buttons -->
+						<div class="flex gap-2 pt-2">
+							<a href="{% url 'products:product_detail' product.pk %}"
+								class="flex-1 bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold py-3 px-4 rounded-xl text-center transition-all shadow-lg hover-lift flex items-center justify-center gap-2">
+								<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round"
+										d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+									<path stroke-linecap="round" stroke-linejoin="round"
+										d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+								</svg>
+								Detail
+							</a>
+							{% if product.stock > 0 %}
+							<a href="{% url 'orders:add_to_cart' product.pk %}"
+								class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold p-3 rounded-xl transition-all shadow-lg hover-lift">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round"
+										d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+								</svg>
+							</a>
+							{% else %}
+							<button disabled
+								class="bg-gray-200 text-gray-400 font-bold p-3 rounded-xl cursor-not-allowed">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+								</svg>
+							</button>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+		{% else %}
+		<!-- Empty State -->
+		<div class="glass rounded-2xl shadow-modern p-16 text-center">
+			<div
+				class="bg-gradient-to-br from-teal-100 to-cyan-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+				<svg class="w-12 h-12 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+						d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+				</svg>
+			</div>
+			<h3 class="text-2xl font-bold text-gray-800 mb-2">Belum Ada Produk</h3>
+			<p class="text-gray-600 mb-6">Produk akan segera tersedia. Silakan kembali lagi nanti.</p>
+			<a href="/"
+				class="inline-flex items-center gap-2 bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg hover-lift transition-all">
+				<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+				</svg>
+				Kembali ke Dashboard
+			</a>
+		</div>
+		{% endif %}
+	</section>
+</div>
+
+<script>
+	// Search functionality
+	document.getElementById('searchInput')?.addEventListener('input', function (e) {
+		const searchTerm = e.target.value.toLowerCase();
+		const productCards = document.querySelectorAll('.grid > div');
+
+		productCards.forEach(card => {
+			const productName = card.querySelector('h3').textContent.toLowerCase();
+			const productDesc = card.querySelector('p').textContent.toLowerCase();
+
+			if (productName.includes(searchTerm) || productDesc.includes(searchTerm)) {
+				card.style.display = 'flex';
+			} else {
+				card.style.display = 'none';
+			}
+		});
+	});
+</script>
+{% endblock %}
